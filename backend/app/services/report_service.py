@@ -7,6 +7,8 @@ load_dotenv()
 
 def generate_report(title, report_type, industry, audience, tone, source_text):
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    print("GEMINI_API_KEY detected:", bool(api_key))
+    print("GEMINI_API_KEY is placeholder:", api_key == "replace_with_your_key")
     if not api_key or api_key == "replace_with_your_key":
         raise RuntimeError("Gemini API key is not configured. Add GEMINI_API_KEY to backend/.env.")
     model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
