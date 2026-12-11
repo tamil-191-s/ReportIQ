@@ -353,8 +353,11 @@ export default function App() {
       form.append("audience", audience);
       form.append("tone", tone);
 
-      files.forEach(file => form.append("files", file));
-
+      if (files.length > 0) {
+        files.forEach(file => {
+        form.append("files", file);
+        });
+      }
       const apiBase =
         import.meta.env.VITE_API_URL || "http://localhost:8000";
 
